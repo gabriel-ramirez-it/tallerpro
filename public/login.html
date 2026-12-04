@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ingresar - TallerPro</title>
+<link rel="icon" href="data:," />
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f1f5f9;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#0f172a}
+  .caja{display:flex;width:100%;max-width:680px;margin:16px;overflow:hidden;border:1px solid #e5e7eb;border-radius:14px;background:#fff;box-shadow:0 10px 25px rgba(0,0,0,.12)}
+  .lado{width:230px;flex-shrink:0;background:#0f172a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:32px}
+  .lado img{width:150px;height:auto;border-radius:10px}
+  .lado p{margin:0;text-align:center;color:#f59e0b;font-weight:900;letter-spacing:.04em;text-transform:uppercase;font-size:18px}
+  .cuerpo{flex:1;padding:36px 32px}
+  .sup{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#d97706}
+  h1{margin:0 0 18px;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#374151}
+  .nombres{display:flex;flex-direction:column;gap:10px;margin-bottom:6px}
+  .nombres button{display:flex;align-items:center;gap:12px;width:100%;padding:14px 18px;border:1px solid #e5e7eb;border-radius:10px;background:#fff;font-size:17px;font-weight:700;color:#1e293b;cursor:pointer;text-align:left}
+  .nombres button:hover{background:#f9fafb}
+  .nombres button.admin{border:2px solid #1e293b}
+  label{display:block;margin:0 0 6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#475569}
+  input{width:100%;padding:12px 14px;border:1px solid #cbd5e1;border-radius:8px;font-size:18px;margin-bottom:12px}
+  input:focus{outline:2px solid #94a3b8;border-color:#64748b}
+  .fila{display:flex;gap:10px}
+  .fila button{flex:1;padding:12px;border:0;border-radius:8px;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+  .volver{background:#f3f4f6;color:#4b5563}
+  .entrar{background:#1e293b;color:#fff}
+  .entrar:disabled{opacity:.6;cursor:wait}
+  .error{margin:0 0 12px;font-size:14px;font-weight:600;color:#dc2626}
+  .quien{margin:0 0 14px;font-size:16px;font-weight:700}
+  .oculto{display:none}
+  @media (max-width:560px){.caja{flex-direction:column}.lado{width:auto;flex-direction:row;padding:16px}.lado img{width:70px}}
+</style>
+</head>
+<body>
+<div class="caja">
+  <div class="lado"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDYiIGhlaWdodD0iMTI2IiB2aWV3Qm94PSIwIDAgMjA2IDEyNiI+PHJlY3Qgd2lkdGg9IjIwNiIgaGVpZ2h0PSIxMjYiIHJ4PSIxNCIgZmlsbD0iIzBmMTcyYSIvPjxwYXRoIGQ9Ik00MCA5MiBMNjIgMzQgTDg0IDkyIFoiIGZpbGw9IiNmNTllMGIiLz48dGV4dCB4PSI5OCIgeT0iNzYiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5UQUxMRVI8L3RleHQ+PC9zdmc+" alt="Logo" /><p>TallerPro</p></div>
+  <div class="cuerpo">
+    <p class="sup">TallerPro · Taller</p>
+
+    <form id="paso-clave" autocomplete="on">
+      <h1>Ingresar con usuario y contraseña</h1>
+      <label for="usuario">Usuario</label>
+      <input id="usuario" name="username" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" autofocus />
+      <label for="clave">Contraseña</label>
+      <input id="clave" name="password" type="password" autocomplete="current-password" />
+      <p id="error" class="error oculto"></p>
+      <div class="fila">
+        <button type="submit" id="entrar" class="entrar">Entrar</button>
+      </div>
+    </form>
+  </div>
+</div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function error(t) { var e = $("error"); e.textContent = t || ""; e.classList.toggle("oculto", !t); }
+
+  $("paso-clave").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var usuario = $("usuario").value;
+    var clave = $("clave").value;
+    if (!usuario || !clave) { error("Completá usuario y contraseña."); return; }
+    $("entrar").disabled = true;
+    error("");
+    fetch("/api/login", {
+      method: "POST", credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ usuario: usuario, clave: clave })
+    }).then(function (r) { return r.json().then(function (j) { return { r: r, j: j }; }); }).then(function (x) {
+      if (x.r.ok) {
+        location.href = "/taller/";
+      } else {
+        error(x.j.error || "No se pudo ingresar.");
+        $("clave").value = "";
+        $("clave").focus();
+        $("entrar").disabled = false;
+      }
+    }).catch(function () { error("No se pudo conectar con el servidor."); $("entrar").disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>

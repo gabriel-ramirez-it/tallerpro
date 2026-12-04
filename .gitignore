@@ -1,0 +1,16 @@
+node_modules/
+data/
+data-dev/
+data-test/
+.env
+.env.development
+.env.test
+*.anterior
+*.pid
+.verificacion/
+
+# Certificados locales
+*.pfx
+*.p12
+*.pem
+*.key

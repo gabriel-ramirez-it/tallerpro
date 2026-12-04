@@ -1,0 +1,34 @@
+{
+  "name": "tallerpro-servidor",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "description": "TallerPro - portal interno con usuarios, contraseñas y SQLite. Node 24+; no necesita instalar dependencias para funcionar.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "start:dev": "node --env-file-if-exists=.env.development server/index.js",
+    "preparar:dev": "node scripts/preparar-desarrollo.js",
+    "build": "node scripts/build.js",
+    "test": "node --test --test-concurrency=1 tests/backend.test.js tests/portal.test.js",
+    "verificar": "node scripts/verificar.js",
+    "usuarios": "node --env-file-if-exists=.env scripts/usuarios.js",
+    "demo": "node --env-file-if-exists=.env scripts/demo.js",
+    "importar": "node --env-file-if-exists=.env scripts/importar.js",
+    "restaurar": "node --env-file-if-exists=.env scripts/restaurar.js",
+    "backup": "node --env-file-if-exists=.env scripts/backup.js",
+    "verificar:backup": "node --env-file-if-exists=.env scripts/verificar-backup.js",
+    "actualizar-app": "node scripts/actualizar-app.js"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "tailwindcss": "4.3.3"
+  },
+  "comment": "Las dependencias de desarrollo solo hacen falta para compilar y probar (pnpm run verificar). Para ejecutar el servidor no hace falta instalar paquetes."
+}

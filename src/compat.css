@@ -1,0 +1,10 @@
+/* Ajustes para que se vea igual que en el chat (que usa Tailwind 3) */
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button { border-color: #e5e7eb; }
+  button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
+  input::placeholder, textarea::placeholder { color: #9ca3af; }
+  html, body { margin: 0; background: #f1f5f9; }
+}
+@layer utilities {
+  .shadow-sm { --tw-shadow: 0 1px 2px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.05)); }
+}

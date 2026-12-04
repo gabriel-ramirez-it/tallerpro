@@ -1,0 +1,14 @@
+services:
+  tallerpro:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/data            # base de datos y backups: incluir esta carpeta en el backup de IT
+    environment:
+      TZ: America/Argentina/Buenos_Aires
+      # Primer arranque: crea el administrador si todavía no hay usuarios (después borrar la clave de acá)
+      # ADMIN_USUARIO: admin
+      # ADMIN_CLAVE: "cambiar-esta-clave"
+      # Si hay HTTPS por delante: COOKIE_SEGURA: "1" y CONFIAR_PROXY: "1"
